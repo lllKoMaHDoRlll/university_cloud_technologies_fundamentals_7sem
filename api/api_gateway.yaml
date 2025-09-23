@@ -1,0 +1,402 @@
+openapi: "3.0.0"
+info:
+  version: 1.0.0
+  title: API
+x-yc-apigateway:
+  service_account_id: aje7q74kt3spsam1tq4j
+paths:
+  # --- Clients ---
+  /clients:
+    get:
+      summary: Get all clients
+      operationId: getClients
+      responses:
+        '200':
+          description: Clients
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4etk0b4v1rdoegf23a8
+        context:
+          command: GetClients
+    post:
+      summary: Write new client
+      operationId: writeClient
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                clientName:
+                  type: string
+                clientPhone:
+                  type: string
+              required:
+                - clientName
+                - clientPhone
+      responses:
+        '200':
+          description: Status
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4etk0b4v1rdoegf23a8
+        context:
+          command: WriteClient
+  /clients/{clientId}:
+    parameters:
+      - name: clientId
+        in: path
+        required: true
+        schema:
+          type: string
+    get:
+      summary: Get client by id
+      operationId: getClient
+      responses:
+        '200':
+          description: Client
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4etk0b4v1rdoegf23a8
+        context:
+          command: GetClient
+          clientId: "{clientId}"
+    post:
+      summary: Update client
+      operationId: updateClient
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                clientName:
+                  type: string
+                clientPhone:
+                  type: string
+              required:
+                - clientName
+                - clientPhone
+      responses:
+        '200':
+          description: Client
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4etk0b4v1rdoegf23a8
+        context:
+          command: UpdateClient
+          clientId: "{clientId}"
+    delete:
+      summary: Delete client
+      operationId: deleteClient
+      responses:
+        '200':
+          description: Client
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4etk0b4v1rdoegf23a8
+        context:
+          command: DeleteClient
+          clientId: "{clientId}"
+
+  # --- Products ---
+  /products:
+    get:
+      summary: Get all products
+      operationId: getProducts
+      responses:
+        '200':
+          description: Products
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4etk0b4v1rdoegf23a8
+        context:
+          command: GetProducts
+    post:
+      summary: Write new product
+      operationId: writeProduct
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                supplierId:
+                  type: string
+                productName:
+                  type: string
+                measurementUnit:
+                  type: string
+                productPrice:
+                  type: number
+              required:
+                - supplierId
+                - productName
+                - measurementUnit
+                - productPrice
+      responses:
+        '200':
+          description: Status
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4etk0b4v1rdoegf23a8
+        context:
+          command: WriteProduct
+  /products/{productId}:
+    parameters:
+      - name: productId
+        in: path
+        required: true
+        schema:
+          type: string
+    get:
+      summary: Get product by id
+      operationId: getProduct
+      responses:
+        '200':
+          description: Product
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4etk0b4v1rdoegf23a8
+        context:
+          command: GetProduct
+          productId: "{productId}"
+    post:
+      summary: Update product
+      operationId: updateProduct
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                supplierId:
+                  type: string
+                productName:
+                  type: string
+                measurementUnit:
+                  type: string
+                productPrice:
+                  type: number
+              required:
+                - supplierId
+                - productName
+                - measurementUnit
+                - productPrice
+      responses:
+        '200':
+          description: Product
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4etk0b4v1rdoegf23a8
+        context:
+          command: UpdateProduct
+          productId: "{productId}"
+    delete:
+      summary: Delete product
+      operationId: deleteProduct
+      responses:
+        '200':
+          description: Product
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4etk0b4v1rdoegf23a8
+        context:
+          command: DeleteProduct
+          productId: "{productId}"
+
+  # --- Suppliers ---
+  /suppliers:
+    get:
+      summary: Get all suppliers
+      operationId: getSuppliers
+      responses:
+        '200':
+          description: Suppliers
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4etk0b4v1rdoegf23a8
+        context:
+          command: GetSuppliers
+    post:
+      summary: Write new supplier
+      operationId: writeSupplier
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                supplierName:
+                  type: string
+                supplierAddress:
+                  type: string
+                supplierPhone:
+                  type: string
+              required:
+                - supplierName
+                - supplierAddress
+                - supplierPhone
+      responses:
+        '200':
+          description: Status
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4etk0b4v1rdoegf23a8
+        context:
+          command: WriteSupplier
+  /suppliers/{supplierId}:
+    parameters:
+      - name: supplierId
+        in: path
+        required: true
+        schema:
+          type: string
+    get:
+      summary: Get supplier by id
+      operationId: getSupplier
+      responses:
+        '200':
+          description: Supplier
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4etk0b4v1rdoegf23a8
+        context:
+          command: GetSupplier
+          supplierId: "{supplierId}"
+    post:
+      summary: Update supplier
+      operationId: updateSupplier
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                supplierName:
+                  type: string
+                supplierAddress:
+                  type: string
+                supplierPhone:
+                  type: string
+              required:
+                - supplierName
+                - supplierAddress
+                - supplierPhone
+      responses:
+        '200':
+          description: Supplier
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4etk0b4v1rdoegf23a8
+        context:
+          command: UpdateSupplier
+          supplierId: "{supplierId}"
+    delete:
+      summary: Delete supplier
+      operationId: deleteSupplier
+      responses:
+        '200':
+          description: Supplier
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4etk0b4v1rdoegf23a8
+        context:
+          command: DeleteSupplier
+          supplierId: "{supplierId}"
+
+  # --- Depots ---
+  /depots:
+    get:
+      summary: Get all depots
+      operationId: getDepots
+      responses:
+        '200':
+          description: Depots
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4etk0b4v1rdoegf23a8
+        context:
+          command: GetDepots
+    post:
+      summary: Write new depot
+      operationId: writeDepot
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                depotAddress:
+                  type: string
+              required:
+                - depotAddress
+      responses:
+        '200':
+          description: Status
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4etk0b4v1rdoegf23a8
+        context:
+          command: WriteDepot
+  /depots/{depotId}:
+    parameters:
+      - name: depotId
+        in: path
+        required: true
+        schema:
+          type: string
+    get:
+      summary: Get depot by id
+      operationId: getDepot
+      responses:
+        '200':
+          description: Depot
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4etk0b4v1rdoegf23a8
+        context:
+          command: GetDepot
+          depotId: "{depotId}"
+    post:
+      summary: Update depot
+      operationId: updateDepot
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                depotAddress:
+                  type: string
+              required:
+                - depotAddress
+      responses:
+        '200':
+          description: Depot
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4etk0b4v1rdoegf23a8
+        context:
+          command: UpdateDepot
+          depotId: "{depotId}"
+    delete:
+      summary: Delete depot
+      operationId: deleteDepot
+      responses:
+        '200':
+          description: Depot
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4etk0b4v1rdoegf23a8
+        context:
+          command: DeleteDepot
+          depotId: "{depotId}"
