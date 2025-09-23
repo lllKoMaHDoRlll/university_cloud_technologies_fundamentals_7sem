@@ -400,3 +400,110 @@ paths:
         context:
           command: DeleteDepot
           depotId: "{depotId}"
+  # --- Sales ---
+  /sales:
+    get:
+      summary: Get all sales
+      operationId: getSales
+      responses:
+        '200':
+          description: Sales
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4etk0b4v1rdoegf23a8
+        context:
+          command: GetSales
+    post:
+      summary: Write new sale
+      operationId: writeSale
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                clientId:
+                  type: string
+                saleDate:
+                  type: string
+                deliverDate:
+                  type: string
+                totalValue:
+                  type: string
+              required:
+                - clientId
+                - saleDate
+                - deliverDate
+                - totalValue
+      responses:
+        '200':
+          description: Status
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4etk0b4v1rdoegf23a8
+        context:
+          command: WriteSale
+  /sales/{saleId}:
+    parameters:
+      - name: saleId
+        in: path
+        required: true
+        schema:
+          type: string
+    get:
+      summary: Get sale by id
+      operationId: getSale
+      responses:
+        '200':
+          description: Sale
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4etk0b4v1rdoegf23a8
+        context:
+          command: GetSale
+          saleId: "{saleId}"
+    post:
+      summary: Update sale
+      operationId: updateSale
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                clientId:
+                  type: string
+                saleDate:
+                  type: string
+                deliverDate:
+                  type: string
+                totalValue:
+                  type: string
+              required:
+                - clientId
+                - saleDate
+                - deliverDate
+                - totalValue
+      responses:
+        '200':
+          description: Sale
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4etk0b4v1rdoegf23a8
+        context:
+          command: UpdateSale
+          saleId: "{saleId}"
+    delete:
+      summary: Delete sale
+      operationId: deleteSale
+      responses:
+        '200':
+          description: Sale
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4etk0b4v1rdoegf23a8
+        context:
+          command: DeleteSale
+          saleId: "{saleId}"

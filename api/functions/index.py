@@ -3,6 +3,7 @@ import clients
 import products
 import suppliers
 import depots
+import sales
 import json
 
 def handler(event, context):
@@ -84,3 +85,28 @@ def handler(event, context):
       return depots.update_depot(db.pool, int(ctx["depotId"]), body["depotAddress"])
     case 'DeleteDepot':
       return depots.delete_depot(db.pool, int(ctx["depotId"]))
+
+    # Sales
+    case 'GetSales':
+      return sales.get_sales(db.pool)
+    case 'GetSale':
+      return sales.get_sale(db.pool, int(ctx["saleId"]))
+    case 'WriteSale':
+      return sales.write_sale(
+        db.pool,
+        int(body["clientId"]),
+        body["saleDate"],
+        body["deliverDate"],
+        float(body["totalValue"])
+      )
+    case 'UpdateSale':
+      return sales.update_sale(
+        db.pool,
+        int(ctx["saleId"]),
+        int(body["clientId"]),
+        body["saleDate"],
+        body["deliverDate"],
+        float(body["totalValue"])
+      )
+    case 'DeleteSale':
+      return sales.delete_sale(db.pool, int(ctx["saleId"]))
