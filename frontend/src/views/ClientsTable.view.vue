@@ -1,6 +1,6 @@
 <script setup>
 import { useClientsStore } from '@/stores/client.store';
-import { Button, Card, Column, DataTable, InputText } from 'primevue';
+import { Button, Card, Column, DataTable, Dialog, InputText } from 'primevue';
 import { onMounted, ref } from 'vue';
 import { FilterMatchMode } from '@primevue/core/api';
 
@@ -12,6 +12,11 @@ const filters = ref({
   phone: { value: null, matchMode: FilterMatchMode.CONTAINS },
 })
 const editingRows = ref([]);
+const addDialogVisible = ref(false);
+const addDialogValue = ref({
+  name: '',
+  phone: '',
+});
 
 async function onRowEditSave(event) {
   await clientsStore.update(...Object.values(event.newData));
@@ -23,6 +28,13 @@ async function onDeleteButtonClick(id) {
   clientsStore.clients.splice(clientsStore.clients.findIndex((value) => value.id === id), 1);
 }
 
+async function onAddClientButtonClick() {
+  if (addDialogValue.value.name === '' || addDialogValue.value.phone === '') return;
+  await clientsStore.write(...Object.values(addDialogValue.value));
+  addDialogVisible.value = false;
+  clientsStore.getAll(true);
+}
+
 onMounted(() => {
   clientsStore.getAll();
 });
@@ -30,7 +42,14 @@ onMounted(() => {
 <template>
   <Card class="m-2 p-2">
     <template #header>
-      <h2 class="ml-2 mt-2">Клиенты</h2>
+      <div class="flex justify-content-between mx-3 mt-2 align-items-center">
+        <h2>Клиенты</h2>
+        <Button
+          icon="pi pi-plus"
+          rounded
+          @click="addDialogVisible = true"
+        ></Button>
+      </div>
     </template>
     <template #content>
       <DataTable
@@ -109,4 +128,42 @@ onMounted(() => {
       </DataTable>
     </template>
   </Card>
+  <Dialog
+    v-model:visible="addDialogVisible"
+    modal
+    header="Добавить Клиента"
+  >
+    <div class="flex flex-column items-center gap-2 mb-3">
+      <label
+        for="name"
+        class="font-semibold w-24"
+      >
+        Имя
+      </label>
+      <InputText
+        v-model="addDialogValue.name"
+        id="name"
+        class="flex-auto"
+        autocomplete="off"
+      />
+    </div>
+    <div class="flex flex-column items-center gap-2 mb-3">
+      <label
+        for="phone"
+        class="font-semibold w-24"
+      >
+        Телефон
+      </label>
+      <InputText
+        v-model="addDialogValue.phone"
+        id="phone"
+        class="flex-auto"
+        autocomplete="off"
+      />
+    </div>
+    <div class="flex justify-content-between gap-2">
+        <Button type="button" label="Отмена" severity="secondary" @click="addDialogVisible = false"></Button>
+        <Button type="button" label="Сохранить" @click="onAddClientButtonClick"></Button>
+    </div>
+  </Dialog>
 </template>
