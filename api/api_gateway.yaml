@@ -427,8 +427,10 @@ paths:
                   type: string
                 saleDate:
                   type: string
+                  format: date-time
                 deliverDate:
                   type: string
+                  format: date-time
                 totalValue:
                   type: string
               required:
@@ -477,8 +479,10 @@ paths:
                   type: string
                 saleDate:
                   type: string
+                  format: date-time
                 deliverDate:
                   type: string
+                  format: date-time
                 totalValue:
                   type: string
               required:
@@ -507,3 +511,418 @@ paths:
         context:
           command: DeleteSale
           saleId: "{saleId}"
+
+    # --- Available Products ---
+  /available-products:
+    get:
+      summary: Get all available products
+      operationId: getAvailableProducts
+      responses:
+        '200':
+          description: Available products
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4etk0b4v1rdoegf23a8
+        context:
+          command: GetAvailableProducts
+    post:
+      summary: Write new available product
+      operationId: writeAvailableProduct
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                depotId:
+                  type: string
+                productId:
+                  type: string
+                quantity:
+                  type: integer
+              required:
+                - depotId
+                - productId
+                - quantity
+      responses:
+        '200':
+          description: Status
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4etk0b4v1rdoegf23a8
+        context:
+          command: WriteAvailableProduct
+  /available-products/{availableProductId}:
+    parameters:
+      - name: availableProductId
+        in: path
+        required: true
+        schema:
+          type: string
+    get:
+      summary: Get available product by id
+      operationId: getAvailableProduct
+      responses:
+        '200':
+          description: Available product
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4etk0b4v1rdoegf23a8
+        context:
+          command: GetAvailableProduct
+          availableProductId: "{availableProductId}"
+    post:
+      summary: Update available product
+      operationId: updateAvailableProduct
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                depotId:
+                  type: string
+                productId:
+                  type: string
+                quantity:
+                  type: integer
+              required:
+                - depotId
+                - productId
+                - quantity
+      responses:
+        '200':
+          description: Available product
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4etk0b4v1rdoegf23a8
+        context:
+          command: UpdateAvailableProduct
+          availableProductId: "{availableProductId}"
+    delete:
+      summary: Delete available product
+      operationId: deleteAvailableProduct
+      responses:
+        '200':
+          description: Available product
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4etk0b4v1rdoegf23a8
+        context:
+          command: DeleteAvailableProduct
+          availableProductId: "{availableProductId}"
+    # --- Supplies ---
+  /supplies:
+    get:
+      summary: Get all supplies
+      operationId: getSupplies
+      responses:
+        '200':
+          description: Supplies
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4etk0b4v1rdoegf23a8
+        context:
+          command: GetSupplies
+    post:
+      summary: Write new supply
+      operationId: writeSupply
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                supplierId:
+                  type: string
+                depotId:
+                  type: string
+                supplyDate:
+                  type: string
+                  format: date-time
+              required:
+                - supplierId
+                - depotId
+                - supplyDate
+      responses:
+        '200':
+          description: Status
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4etk0b4v1rdoegf23a8
+        context:
+          command: WriteSupply
+  /supplies/{supplyId}:
+    parameters:
+      - name: supplyId
+        in: path
+        required: true
+        schema:
+          type: string
+    get:
+      summary: Get supply by id
+      operationId: getSupply
+      responses:
+        '200':
+          description: Supply
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4etk0b4v1rdoegf23a8
+        context:
+          command: GetSupply
+          supplyId: "{supplyId}"
+    post:
+      summary: Update supply
+      operationId: updateSupply
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                supplierId:
+                  type: string
+                depotId:
+                  type: string
+                supplyDate:
+                  type: string
+                  format: date-time
+              required:
+                - supplierId
+                - depotId
+                - supplyDate
+      responses:
+        '200':
+          description: Supply
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4etk0b4v1rdoegf23a8
+        context:
+          command: UpdateSupply
+          supplyId: "{supplyId}"
+    delete:
+      summary: Delete supply
+      operationId: deleteSupply
+      responses:
+        '200':
+          description: Supply
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4etk0b4v1rdoegf23a8
+        context:
+          command: DeleteSupply
+          supplyId: "{supplyId}"
+
+  # --- Sale Items ---
+  /sale-items:
+    get:
+      summary: Get all sale items
+      operationId: getSaleItems
+      responses:
+        '200':
+          description: Sale items
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4etk0b4v1rdoegf23a8
+        context:
+          command: GetSaleItems
+    post:
+      summary: Write new sale item
+      operationId: writeSaleItem
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                saleId:
+                  type: string
+                depotId:
+                  type: string
+                productId:
+                  type: string
+                quantity:
+                  type: integer
+              required:
+                - saleId
+                - depotId
+                - productId
+                - quantity
+      responses:
+        '200':
+          description: Status
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4etk0b4v1rdoegf23a8
+        context:
+          command: WriteSaleItem
+  /sale-items/{saleItemId}:
+    parameters:
+      - name: saleItemId
+        in: path
+        required: true
+        schema:
+          type: string
+    get:
+      summary: Get sale item by id
+      operationId: getSaleItem
+      responses:
+        '200':
+          description: Sale item
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4etk0b4v1rdoegf23a8
+        context:
+          command: GetSaleItem
+          saleItemId: "{saleItemId}"
+    post:
+      summary: Update sale item
+      operationId: updateSaleItem
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                saleId:
+                  type: string
+                depotId:
+                  type: string
+                productId:
+                  type: string
+                quantity:
+                  type: integer
+              required:
+                - saleId
+                - depotId
+                - productId
+                - quantity
+      responses:
+        '200':
+          description: Sale item
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4etk0b4v1rdoegf23a8
+        context:
+          command: UpdateSaleItem
+          saleItemId: "{saleItemId}"
+    delete:
+      summary: Delete sale item
+      operationId: deleteSaleItem
+      responses:
+        '200':
+          description: Sale item
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4etk0b4v1rdoegf23a8
+        context:
+          command: DeleteSaleItem
+          saleItemId: "{saleItemId}"
+
+  # --- Supply Items ---
+  /supply-items:
+    get:
+      summary: Get all supply items
+      operationId: getSupplyItems
+      responses:
+        '200':
+          description: Supply items
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4etk0b4v1rdoegf23a8
+        context:
+          command: GetSupplyItems
+    post:
+      summary: Write new supply item
+      operationId: writeSupplyItem
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                supplyId:
+                  type: string
+                productId:
+                  type: string
+                quantity:
+                  type: integer
+              required:
+                - supplyId
+                - productId
+                - quantity
+      responses:
+        '200':
+          description: Status
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4etk0b4v1rdoegf23a8
+        context:
+          command: WriteSupplyItem
+  /supply-items/{supplyItemId}:
+    parameters:
+      - name: supplyItemId
+        in: path
+        required: true
+        schema:
+          type: string
+    get:
+      summary: Get supply item by id
+      operationId: getSupplyItem
+      responses:
+        '200':
+          description: Supply item
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4etk0b4v1rdoegf23a8
+        context:
+          command: GetSupplyItem
+          supplyItemId: "{supplyItemId}"
+    post:
+      summary: Update supply item
+      operationId: updateSupplyItem
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                supplyId:
+                  type: string
+                productId:
+                  type: string
+                quantity:
+                  type: integer
+              required:
+                - supplyId
+                - productId
+                - quantity
+      responses:
+        '200':
+          description: Supply item
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4etk0b4v1rdoegf23a8
+        context:
+          command: UpdateSupplyItem
+          supplyItemId: "{supplyItemId}"
+    delete:
+      summary: Delete supply item
+      operationId: deleteSupplyItem
+      responses:
+        '200':
+          description: Supply item
+      x-yc-apigateway-integration:
+        type: cloud_functions
+        function_id: d4etk0b4v1rdoegf23a8
+        context:
+          command: DeleteSupplyItem
+          supplyItemId: "{supplyItemId}"

@@ -1,9 +1,13 @@
 import db
+import available_products
 import clients
 import products
+import sale_items
 import suppliers
+import supplies
 import depots
 import sales
+import supply_items
 import json
 
 def handler(event, context):
@@ -110,3 +114,86 @@ def handler(event, context):
       )
     case 'DeleteSale':
       return sales.delete_sale(db.pool, int(ctx["saleId"]))
+
+    # --- Available Products ---
+    case 'GetAvailableProducts':
+      return available_products.get_available_products(db.pool)
+    case 'GetAvailableProduct':
+      return available_products.get_available_product(db.pool, int(ctx["availableProductId"]))
+    case 'WriteAvailableProduct':
+      return available_products.write_available_product(
+        db.pool,
+        body["depotId"],
+        body["productId"],
+        body["quantity"]
+      )
+    case 'UpdateAvailableProduct':
+      return available_products.update_available_product(
+        db.pool,
+        int(ctx["availableProductId"]),
+        body["depotId"],
+        body["productId"],
+        body["quantity"]
+      )
+    case 'DeleteAvailableProduct':
+      return available_products.delete_available_product(db.pool, int(ctx["availableProductId"]))
+
+    # Supplies
+    case "GetSupplies":
+        return supplies.get_supplies(db.pool)
+    case "GetSupply":
+        return supplies.get_supply(db.pool, int(ctx["supplyId"]))
+    case "WriteSupply":
+        return supplies.write_supply(db.pool, body["supplierId"], body["depotId"], body["supplyDate"])
+    case "UpdateSupply":
+        return supplies.update_supply(db.pool, int(ctx["supplyId"]), body["supplierId"], body["depotId"], body["supplyDate"])
+    case "DeleteSupply":
+        return supplies.delete_supply(db.pool, int(ctx["supplyId"]))
+
+    # Sale Items
+    case "GetSaleItems":
+        return sale_items.get_sale_items(db.pool)
+    case "GetSaleItem":
+        return sale_items.get_sale_item(db.pool, int(ctx["saleItemId"]))
+    case "WriteSaleItem":
+        return sale_items.write_sale_item(
+            db.pool,
+            body["saleId"],
+            body["depotId"],
+            body["productId"],
+            body["quantity"]
+        )
+    case "UpdateSaleItem":
+        return sale_items.update_sale_item(
+            db.pool,
+            int(ctx["saleItemId"]),
+            body["saleId"],
+            body["depotId"],
+            body["productId"],
+            body["quantity"]
+        )
+    case "DeleteSaleItem":
+        return sale_items.delete_sale_item(db.pool, int(ctx["saleItemId"]))
+
+    # Supply Items
+    case "GetSupplyItems":
+        return supply_items.get_supply_items(db.pool)
+    case "GetSupplyItem":
+        return supply_items.get_supply_item(db.pool, int(ctx["supplyItemId"]))
+    case "WriteSupplyItem":
+        return supply_items.write_supply_item(
+            db.pool,
+            body["supplyId"],
+            body["productId"],
+            body["quantity"]
+        )
+    case "UpdateSupplyItem":
+        return supply_items.update_supply_item(
+            db.pool,
+            int(ctx["supplyItemId"]),
+            body["supplyId"],
+            body["productId"],
+            body["quantity"]
+        )
+    case "DeleteSupplyItem":
+        return supply_items.delete_supply_item(db.pool, int(ctx["supplyItemId"]))
