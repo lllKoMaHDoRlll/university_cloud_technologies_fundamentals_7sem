@@ -4,6 +4,10 @@ info:
   title: API
 x-yc-apigateway:
   service_account_id: aje7q74kt3spsam1tq4j
+  cors:
+    origin: '*'
+    methods: '*'
+    allowedHeaders: "*"
 paths:
   # --- Clients ---
   /clients:
