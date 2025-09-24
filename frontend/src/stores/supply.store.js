@@ -5,7 +5,8 @@ import { callApi } from '@/utils';
 export const useSuppliesStore = defineStore('supplies', () => {
   const supplies = ref([]);
 
-  const getAll = async () => {
+  const getAll = async (reload = false) => {
+    if (!reload && supplies.value.length) return;
     const res = await callApi('/supplies');
     supplies.value = res.data || [];
   };

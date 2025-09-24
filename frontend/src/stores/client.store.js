@@ -5,7 +5,8 @@ import { callApi } from '@/utils';
 export const useClientsStore = defineStore('clients', () => {
   const clients = ref([]);
 
-  const getAll = async () => {
+  const getAll = async (reload = false) => {
+    if (!reload && clients.value.length) return;
     const res = await callApi('/clients');
     clients.value = res.data || [];
   };

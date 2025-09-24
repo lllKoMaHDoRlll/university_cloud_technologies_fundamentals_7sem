@@ -1,9 +1,12 @@
-const API_ENDPOINT = 'https://functions.yandexcloud.net/d4etk0b4v1rdoegf23a8';
+const API_ENDPOINT = 'https://d5deps532l4lufbcmnk4.4b4k4pg5.apigw.yandexcloud.net';
 
-export async function callApi(path, method = 'GET', payload = {}) {
+export async function callApi(path, method = 'GET', payload = null) {
   const res = await fetch(API_ENDPOINT + path, {
     method: method,
-    body: JSON.stringify(payload),
+    body: payload ? JSON.stringify(payload) : null,
+    headers: payload ? {
+      'Content-Type': 'application/json',
+    } : undefined,
   });
   return res.json();
 }
